@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────
+#  Résonance — docker-compose.yml
+#
+#  docker-compose is a tool that makes running Docker containers easier.
+#  Instead of typing a long "docker run ..." command every time,
+#  you define everything here and just run: docker-compose up
+# ─────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+  resonance:
+    # Build the image from our Dockerfile in the current directory
+    build: .
+
+    # Name the running container
+    container_name: resonance
+
+    # ── Display (GUI) forwarding ──────────────────────────────
+    # PyQt5 needs access to your screen to show a window.
+    # On Mac: requires XQuartz (free app) to be installed and running.
+    # On Linux: works natively via DISPLAY variable.
+    environment:
+      - DISPLAY=${DISPLAY}          # pass your screen address into the container
+
+    # ── Volume mounts ─────────────────────────────────────────
+    # Volumes connect folders on your Mac to folders inside the container.
+    # Format: "your_mac_path:container_path"
+    volumes:
+      # Mount the database so it persists between container restarts
+      - ./data:/app/data
+
+      # Mount your instrument samples so build_database.py can read them
+      - ~/Downloads:/downloads
+
+      # Allow the container to talk to your Mac's display (XQuartz)
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    # ── Audio device ──────────────────────────────────────────
+    # Give the container access to your Mac's microphone/audio hardware
+    devices:
+      - /dev/snd:/dev/snd
+
+    # Keep stdin open (needed for interactive apps)
+    stdin_open: true
+    tty: true
+
+    # Restart policy: only restart if it crashes, not if you stop it manually
+    restart: on-failure

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Large generated artifacts (exceed GitHub's 100 MB file limit)
+# Regenerate with build_database.py and train_ml_model.py
+data/instrument_fingerprints.db
+data/ml_model.pkl

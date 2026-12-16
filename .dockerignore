@@ -1,0 +1,11 @@
+# Files to exclude from the Docker image
+# (like .gitignore but for Docker)
+
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.egg-info
+.git
+.gitignore
+*.zip
